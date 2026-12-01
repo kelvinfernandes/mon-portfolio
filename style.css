@@ -1,0 +1,3315 @@
+
+/* =========================================
+   MY LIVING WORLD
+   CSS - PARTIE 1/6
+   CONFIGURATION GENERALE
+========================================= */
+
+
+/* =========================================
+   1. VARIABLES GLOBALES
+========================================= */
+
+:root {
+
+    /* Couleurs principales */
+
+    --bg: #080b14;
+
+    --surface: #111827;
+
+    --surface-light: #182235;
+
+    --white: #f5f7ff;
+
+    --muted: #9aa6ba;
+
+
+    /* Couleurs lumineuses */
+
+    --purple: #9674ff;
+
+    --cyan: #52d8ee;
+
+    --orange: #ff9b67;
+
+    --green: #64e6ac;
+
+
+    /* Bordures */
+
+    --border: rgba(255,255,255,0.10);
+
+
+    /* Effets lumineux */
+
+    --glow-purple:
+        0 0 30px rgba(150,116,255,0.25);
+
+    --glow-cyan:
+        0 0 30px rgba(82,216,238,0.20);
+
+
+    /* Espacement */
+
+    --section-padding: 120px 9%;
+
+}
+
+
+/* =========================================
+   2. RESET CSS
+========================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+
+}
+
+
+html {
+
+    scroll-padding-top: 85px;
+
+}
+
+
+body {
+
+    font-family: 'DM Sans', sans-serif;
+
+    background: var(--bg);
+
+    color: var(--white);
+
+    overflow-x: hidden;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================
+   3. TYPOGRAPHIE
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+.logo {
+
+    font-family: 'Space Grotesk', sans-serif;
+
+}
+
+
+h1,
+h2,
+h3 {
+
+    font-weight: 700;
+
+}
+
+
+p {
+
+    line-height: 1.8;
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   4. FOND GENERAL
+========================================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -3;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(120,80,255,0.12),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(30,180,220,0.08),
+            transparent 35%
+        ),
+
+        #080b14;
+
+}
+
+
+/* =========================================
+   5. TEXTURE GRILLE FUTURISTE
+========================================= */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+}
+
+
+/* =========================================
+   6. CONTENEUR 3D
+========================================= */
+
+#scene-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    opacity: 0.8;
+
+}
+
+
+#scene-container canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+
+/* =========================================
+   7. STRUCTURE PRINCIPALE
+========================================= */
+
+main {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+footer {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+.section {
+
+    position: relative;
+
+    padding: var(--section-padding);
+
+    scroll-margin-top: 85px;
+
+}
+
+
+/* =========================================
+   8. ETIQUETTES DE SECTION
+========================================= */
+
+.section-label {
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    font-weight: 700;
+
+    margin-bottom: 35px;
+
+    text-transform: uppercase;
+
+}
+
+
+.eyebrow {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+    text-transform: uppercase;
+
+}
+
+
+.mini-tag {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: var(--cyan);
+
+    text-transform: uppercase;
+
+}
+
+
+/* =========================================
+   9. TEXTE AVEC DEGRADE
+========================================= */
+
+.hero h1 span,
+
+.section-heading h2 span,
+
+.intro h2 span,
+
+.academy-description h3 span,
+
+.contact-box h2 span {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--cyan)
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+/* =========================================
+   10. SELECTION DE TEXTE
+========================================= */
+
+::selection {
+
+    background: var(--purple);
+
+    color: white;
+
+}
+
+
+/* =========================================
+   11. BARRE DE DEFILEMENT
+========================================= */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: var(--bg);
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(
+        var(--purple),
+        var(--cyan)
+    );
+
+    border-radius: 20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: var(--cyan);
+
+}
+
+/* =========================================
+   CSS - PARTIE 2/6
+   NAVIGATION ET ACCUEIL
+========================================= */
+
+
+/* =========================================
+   1. NAVIGATION
+========================================= */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px 6%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 100;
+
+    background: rgba(8,11,20,0.82);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+
+    transition: 0.3s ease;
+
+}
+
+
+/* =========================================
+   2. LOGO
+========================================= */
+
+.logo {
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+
+}
+
+.logo span {
+
+    color: var(--purple);
+
+}
+
+.logo:hover {
+
+    transform: scale(1.04);
+
+    text-shadow: var(--glow-purple);
+
+}
+
+
+/* =========================================
+   3. LIENS DE NAVIGATION
+========================================= */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+
+.nav-link {
+
+    position: relative;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.nav-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+
+    left: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--cyan);
+
+    transition: 0.3s ease;
+
+}
+
+
+.nav-link:hover,
+
+.nav-link.active {
+
+    color: var(--cyan);
+
+}
+
+
+.nav-link:hover::after,
+
+.nav-link.active::after {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   4. BOUTON CONTACT NAVIGATION
+========================================= */
+
+.nav-contact {
+
+    border: 1px solid var(--purple);
+
+    padding: 11px 18px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.nav-contact:hover {
+
+    background: var(--purple);
+
+    box-shadow: var(--glow-purple);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================
+   5. BOUTON MENU MOBILE
+========================================= */
+
+.menu-toggle {
+
+    display: none;
+
+    color: white;
+
+    background: none;
+
+    border: none;
+
+    font-size: 25px;
+
+}
+
+
+/* =========================================
+   6. SECTION ACCUEIL
+========================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+
+    padding-top: 150px;
+
+    gap: 30px;
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   7. INDICATEUR DE STATUT
+========================================= */
+
+.status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    padding: 10px 15px;
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    margin-bottom: 45px;
+
+    background: rgba(255,255,255,0.025);
+
+}
+
+
+.status-dot {
+
+    height: 7px;
+
+    width: 7px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--green);
+
+    animation: pulse 2s infinite;
+
+}
+
+
+/* =========================================
+   8. TITRE PRINCIPAL
+========================================= */
+
+.hero h1 {
+
+    font-size: clamp(48px, 6vw, 82px);
+
+    line-height: 1.05;
+
+    letter-spacing: -4px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.hero h1 span {
+
+    display: inline-block;
+
+}
+
+
+/* =========================================
+   9. DESCRIPTION
+========================================= */
+
+.hero-description {
+
+    max-width: 520px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.hero-description strong {
+
+    color: white;
+
+}
+
+
+/* =========================================
+   10. BOUTONS HERO
+========================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+
+}
+
+
+.btn-primary,
+
+.btn-secondary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 15px 23px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* Bouton principal */
+
+.btn-primary {
+
+    background: linear-gradient(
+        100deg,
+        #8261ec,
+        #5b8ded
+    );
+
+    color: white;
+
+    border: 1px solid transparent;
+
+}
+
+
+.btn-primary:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 30px rgba(130,97,236,0.35);
+
+}
+
+
+.btn-primary span {
+
+    margin-left: 12px;
+
+}
+
+
+/* Bouton secondaire */
+
+.btn-secondary {
+
+    border: 1px solid var(--border);
+
+    background: rgba(255,255,255,0.02);
+
+}
+
+
+.btn-secondary:hover {
+
+    border-color: var(--cyan);
+
+    color: var(--cyan);
+
+    transform: translateY(-4px);
+
+}
+
+
+/* =========================================
+   11. INDICATEUR SCROLL
+========================================= */
+
+.hero-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 80px;
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    letter-spacing: 2px;
+
+}
+
+
+.scroll-line {
+
+    width: 60px;
+
+    height: 1px;
+
+    background: var(--cyan);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.scroll-line::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+
+    height: 100%;
+
+    background: white;
+
+    animation: scrollMove 2s infinite;
+
+}
+
+
+/* =========================================
+   12. ESPACE VISUEL HERO
+========================================= */
+
+.hero-visual {
+
+    min-height: 480px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+/* =========================================
+   13. SPHERE PRINCIPALE
+========================================= */
+
+.hero-orb {
+
+    height: 280px;
+
+    width: 280px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        radial-gradient(
+            circle at 30% 25%,
+            #c2b0ff,
+            #6547b4 35%,
+            #13182b 75%
+        );
+
+    box-shadow:
+
+        0 0 70px rgba(150,116,255,0.25),
+
+        0 0 130px rgba(82,216,238,0.08),
+
+        inset -25px -30px 60px rgba(0,0,0,0.5);
+
+    animation: float 6s ease-in-out infinite;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.hero-orb::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -10px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 0 30px rgba(150,116,255,0.15);
+
+}
+
+
+/* =========================================
+   14. TEXTE DE LA SPHERE
+========================================= */
+
+.orb-inner {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.orb-inner span {
+
+    font-size: 16px;
+
+    letter-spacing: 6px;
+
+}
+
+
+.orb-inner strong {
+
+    font-size: 36px;
+
+    font-family: 'Space Grotesk';
+
+}
+
+
+.orb-inner small {
+
+    font-size: 8px;
+
+    letter-spacing: 4px;
+
+    color: var(--cyan);
+
+}
+
+
+/* =========================================
+   15. ORBITES
+========================================= */
+
+.orbit {
+
+    position: absolute;
+
+    border: 1px solid rgba(82,216,238,0.3);
+
+    border-radius: 50%;
+
+}
+
+
+.orbit-one {
+
+    width: 390px;
+
+    height: 150px;
+
+    animation: orbitOne 15s linear infinite;
+
+}
+
+
+.orbit-two {
+
+    width: 430px;
+
+    height: 190px;
+
+    border-color: rgba(150,116,255,0.4);
+
+    animation: orbitTwo 20s linear infinite;
+
+}
+
+
+/* =========================================
+   16. CARTES FLOTTANTES
+========================================= */
+
+.floating-card {
+
+    position: absolute;
+
+    background: rgba(20,29,48,0.85);
+
+    border: 1px solid var(--border);
+
+    padding: 15px 20px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    backdrop-filter: blur(10px);
+
+    z-index: 3;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+    animation: float 5s ease-in-out infinite;
+
+}
+
+
+.card-top {
+
+    top: 65px;
+
+    right: 0;
+
+}
+
+
+.float-card-bottom {
+
+    bottom: 80px;
+
+    left: 0;
+
+    animation-delay: 1.5s;
+
+}
+
+
+/* =========================================
+   17. COORDONNEES
+========================================= */
+
+.hero-coordinate {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    right: 0;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   18. ANIMATIONS
+========================================= */
+
+@keyframes float {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-20px);
+
+    }
+
+}
+
+
+@keyframes pulse {
+
+    0%, 100% {
+
+        opacity: 1;
+
+        box-shadow: 0 0 12px var(--green);
+
+    }
+
+    50% {
+
+        opacity: 0.4;
+
+        box-shadow: 0 0 3px var(--green);
+
+    }
+
+}
+
+
+@keyframes orbitOne {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+@keyframes orbitTwo {
+
+    from {
+
+        transform: rotate(45deg);
+
+    }
+
+    to {
+
+        transform: rotate(405deg);
+
+    }
+
+}
+
+
+@keyframes scrollMove {
+
+    from {
+
+        transform: translateX(-30px);
+
+    }
+
+    to {
+
+        transform: translateX(65px);
+
+    }
+
+}
+
+/* =========================================
+   CSS - PARTIE 3/6
+   LES CINQ UNIVERS
+========================================= */
+
+
+/* =========================================
+   1. SECTION INTRODUCTION
+========================================= */
+
+.intro {
+    padding-top: 100px;
+}
+
+.intro h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.intro-description {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 60px;
+}
+
+
+/* =========================================
+   2. GRILLE DES UNIVERS
+========================================= */
+
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+
+/* =========================================
+   3. CARTES PRINCIPALES
+========================================= */
+
+.world-card {
+    position: relative;
+    min-height: 340px;
+    grid-column: span 2;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    isolation: isolate;
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* Les deux dernières cartes */
+
+.world-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.world-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+/* =========================================
+   4. FOND LUMINEUX DES CARTES
+========================================= */
+
+.world-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.65;
+    transition: opacity 0.4s ease;
+}
+
+.world-card::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -80px;
+    top: -80px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.25;
+    transition: 0.4s ease;
+    z-index: -1;
+}
+
+
+/* =========================================
+   5. UNIVERS ACADEMY
+========================================= */
+
+.academy {
+    background:
+        linear-gradient(
+            145deg,
+            #171d3a,
+            #101526
+        );
+}
+
+.academy::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(150,116,255,0.2),
+            transparent 70%
+        );
+}
+
+.academy::after {
+    background: var(--purple);
+}
+
+
+/* =========================================
+   6. UNIVERS CORPORATE HQ
+========================================= */
+
+.office {
+    background:
+        linear-gradient(
+            145deg,
+            #102a36,
+            #101923
+        );
+}
+
+.office::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(82,216,238,0.18),
+            transparent 70%
+        );
+}
+
+.office::after {
+    background: var(--cyan);
+}
+
+
+/* =========================================
+   7. UNIVERS INNOVATION LAB
+========================================= */
+
+.lab {
+    background:
+        linear-gradient(
+            145deg,
+            #352319,
+            #17151b
+        );
+}
+
+.lab::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,155,103,0.2),
+            transparent 70%
+        );
+}
+
+.lab::after {
+    background: var(--orange);
+}
+
+
+/* =========================================
+   8. UNIVERS LOISIRS
+========================================= */
+
+.leisure {
+    background:
+        linear-gradient(
+            145deg,
+            #202d30,
+            #111b20
+        );
+}
+
+.leisure::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(100,230,172,0.17),
+            transparent 70%
+        );
+}
+
+.leisure::after {
+    background: var(--green);
+}
+
+
+/* =========================================
+   9. UNIVERS CONTACT
+========================================= */
+
+.contact-world {
+    background:
+        linear-gradient(
+            145deg,
+            #302044,
+            #171626
+        );
+}
+
+.contact-world::before {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(190,110,255,0.2),
+            transparent 70%
+        );
+}
+
+.contact-world::after {
+    background: #c16aff;
+}
+
+
+/* =========================================
+   10. NUMERO DES CARTES
+========================================= */
+
+.card-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   11. ICONES DES UNIVERS
+========================================= */
+
+.world-icon {
+    position: absolute;
+    top: 85px;
+    right: 35px;
+    font-size: 65px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    transition: transform 0.4s ease;
+}
+
+
+/* =========================================
+   12. CONTENU DES CARTES
+========================================= */
+
+.card-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.card-bottom > span:first-child {
+    font-size: 9px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.card-bottom h3 {
+    font-size: 25px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.card-bottom p {
+    max-width: 280px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   13. FLECHE DES CARTES
+========================================= */
+
+.card-arrow {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 22px;
+    color: var(--cyan);
+    transition: transform 0.3s ease;
+}
+
+
+/* =========================================
+   14. EFFETS AU SURVOL
+========================================= */
+
+.world-card:hover {
+    transform: translateY(-12px) scale(1.015);
+    border-color: rgba(82,216,238,0.5);
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.35),
+        0 0 30px rgba(82,216,238,0.08);
+}
+
+.world-card:hover::before {
+    opacity: 1;
+}
+
+.world-card:hover::after {
+    opacity: 0.5;
+    transform: scale(1.4);
+}
+
+.world-card:hover .world-icon {
+    transform: translateY(-12px) rotate(-8deg) scale(1.1);
+}
+
+.world-card:hover .card-arrow {
+    transform: translate(5px, -5px);
+}
+
+
+/* =========================================
+   15. ACCESSIBILITE CLAVIER
+========================================= */
+
+.world-card:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   CSS - PARTIE 4/6
+   ACADEMY + CORPORATE HQ
+========================================= */
+
+
+/* =========================================
+   1. TITRES DES SECTIONS
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.section-symbol {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    font-size: 32px;
+}
+
+.section-intro {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 55px;
+}
+
+
+/* =========================================
+   2. ACADEMY LAYOUT
+========================================= */
+
+.academy-section {
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(100,75,180,0.045),
+            transparent
+        );
+}
+
+.academy-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+}
+
+
+/* =========================================
+   3. PRESENTATION ACADEMY
+========================================= */
+
+.academy-description {
+    position: sticky;
+    top: 120px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    background: rgba(150,116,255,0.045);
+    border-radius: 15px;
+}
+
+.academy-description h3 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.academy-description p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   4. STATISTIQUES ACADEMY
+========================================= */
+
+.academy-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.academy-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.academy-stat strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    color: var(--purple);
+}
+
+.academy-stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   5. CHRONOLOGIE
+========================================= */
+
+.timeline {
+    position: relative;
+    padding-left: 35px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 20px;
+    left: 7px;
+    width: 1px;
+    background: linear-gradient(
+        var(--purple),
+        var(--cyan),
+        transparent
+    );
+}
+
+
+/* =========================================
+   6. ELEMENTS DE LA TIMELINE
+========================================= */
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 45px;
+}
+
+.timeline-date {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   7. POINTS DE LA TIMELINE
+========================================= */
+
+.timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 3px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 15px var(--purple);
+}
+
+
+/* =========================================
+   8. CARTES FORMATIONS
+========================================= */
+
+.timeline-content {
+    padding: 25px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateX(8px);
+    border-color: var(--purple);
+    background: rgba(150,116,255,0.07);
+}
+
+.timeline-content h3 {
+    font-size: 20px;
+    margin: 13px 0 8px;
+}
+
+.timeline-content p {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.timeline-content small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   9. BIBLIOTHEQUE ACADEMY
+========================================= */
+
+.academy-knowledge {
+    margin-top: 70px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.02);
+}
+
+.knowledge-heading h3 {
+    font-size: 24px;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* =========================================
+   10. CARTES DE CONNAISSANCES
+========================================= */
+
+.knowledge-card {
+    padding: 22px;
+    border-radius: 10px;
+    background: rgba(150,116,255,0.06);
+    border: 1px solid rgba(150,116,255,0.12);
+    transition: 0.3s ease;
+}
+
+.knowledge-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.knowledge-card > span {
+    font-size: 27px;
+}
+
+.knowledge-card h4 {
+    font-size: 14px;
+    margin: 15px 0 8px;
+}
+
+.knowledge-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   B. CORPORATE HQ
+========================================= */
+
+
+/* =========================================
+   11. ESPACE CORPORATE
+========================================= */
+
+.office-section {
+    background:
+        radial-gradient(
+            ellipse at 80% 30%,
+            rgba(82,216,238,0.05),
+            transparent 50%
+        );
+}
+
+
+/* =========================================
+   12. TABLEAU DE BORD
+========================================= */
+
+.office-dashboard {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* =========================================
+   13. PANNEAU PRINCIPAL
+========================================= */
+
+.office-panel {
+    padding: 30px;
+    background: rgba(17,24,39,0.85);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+}
+
+
+/* =========================================
+   14. EN-TETE DU PANNEAU
+========================================= */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.live-indicator {
+    color: var(--green);
+    font-size: 9px;
+}
+
+
+/* =========================================
+   15. GROUPES DE COMPETENCES
+========================================= */
+
+.skill-group {
+    margin-bottom: 35px;
+}
+
+.skill-group:last-child {
+    margin-bottom: 0;
+}
+
+.skill-group h3 {
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   16. COMPETENCES
+========================================= */
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.skill > div:first-child span:last-child {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   17. BARRES DE PROGRESSION
+========================================= */
+
+.skill-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-track span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--cyan)
+    );
+    box-shadow: 0 0 12px rgba(82,216,238,0.3);
+}
+
+
+/* =========================================
+   18. COLONNE LATERALE
+========================================= */
+
+.office-side {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* =========================================
+   19. WIDGETS
+========================================= */
+
+.office-widget {
+    padding: 28px;
+    border-radius: 15px;
+    background: rgba(82,216,238,0.035);
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+.office-widget:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+}
+
+.widget-icon {
+    font-size: 27px;
+}
+
+.office-widget h3 {
+    font-size: 19px;
+    margin: 15px 0 20px;
+}
+
+
+/* =========================================
+   20. SOFT SKILLS
+========================================= */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tags span {
+    padding: 8px 11px;
+    border-radius: 20px;
+    border: 1px solid rgba(82,216,238,0.2);
+    background: rgba(82,216,238,0.05);
+    color: var(--cyan);
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.tags span:hover {
+    background: rgba(82,216,238,0.15);
+}
+
+
+/* =========================================
+   21. LANGUES
+========================================= */
+
+.language-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.language-row:last-child {
+    border-bottom: none;
+}
+
+.language-row span {
+    color: var(--muted);
+}
+
+.language-row strong {
+    color: var(--cyan);
+    font-size: 11px;
+}
+
+/* =========================================
+   CSS - PARTIE 5/6
+   LAB + LOISIRS + CONTACT + FOOTER
+========================================= */
+
+
+/* =========================================
+   1. INNOVATION LAB
+========================================= */
+
+.lab-section {
+
+    background:
+
+        radial-gradient(
+            ellipse at 20% 40%,
+            rgba(255,155,103,0.06),
+            transparent 50%
+        );
+
+}
+
+
+/* =========================================
+   2. GRILLE DES PROJETS
+========================================= */
+
+.lab-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+/* =========================================
+   3. CARTES PROJETS
+========================================= */
+
+.project-card {
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    transition: 0.4s ease;
+
+}
+
+
+.project-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: var(--orange);
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,0.3),
+
+        0 0 25px rgba(255,155,103,0.08);
+
+}
+
+
+/* =========================================
+   4. VISUELS DES PROJETS
+========================================= */
+
+.project-image {
+
+    height: 220px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+}
+
+
+.project-one {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(150,116,255,0.4),
+            #17152a 75%
+        );
+
+}
+
+
+.project-two {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(82,216,238,0.35),
+            #10222c 75%
+        );
+
+}
+
+
+.project-three {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,155,103,0.35),
+            #2a1b18 75%
+        );
+
+}
+
+
+/* =========================================
+   5. ICONES DES PROJETS
+========================================= */
+
+.project-visual {
+
+    font-size: 75px;
+
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+
+    transition: 0.5s ease;
+
+}
+
+
+.project-card:hover .project-visual {
+
+    transform: scale(1.2) rotate(8deg);
+
+}
+
+
+/* =========================================
+   6. INFORMATIONS VISUELLES
+========================================= */
+
+.project-number {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    color: rgba(255,255,255,0.7);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.project-status {
+
+    position: absolute;
+
+    bottom: 18px;
+
+    right: 18px;
+
+    padding: 7px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(0,0,0,0.4);
+
+    color: var(--green);
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================
+   7. CONTENU DES PROJETS
+========================================= */
+
+.project-info {
+
+    padding: 25px;
+
+}
+
+
+.project-info h3 {
+
+    font-size: 21px;
+
+    margin: 15px 0 12px;
+
+}
+
+
+.project-info p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   8. TECHNOLOGIES DES PROJETS
+========================================= */
+
+.project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.project-tags span {
+
+    padding: 6px 10px;
+
+    border: 1px solid rgba(255,155,103,0.2);
+
+    border-radius: 20px;
+
+    font-size: 9px;
+
+    color: var(--orange);
+
+    background: rgba(255,155,103,0.05);
+
+}
+
+
+/* =========================================
+   9. LIEN DES PROJETS
+========================================= */
+
+.project-link {
+
+    display: inline-block;
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.3s ease;
+
+}
+
+
+.project-link:hover {
+
+    color: var(--orange);
+
+    transform: translateX(5px);
+
+}
+
+
+/* =========================================
+   B. MY UNIVERSE
+========================================= */
+
+
+/* =========================================
+   10. SECTION LOISIRS
+========================================= */
+
+.leisure-section {
+
+    background:
+
+        radial-gradient(
+            ellipse at 80% 30%,
+            rgba(100,230,172,0.06),
+            transparent 50%
+        );
+
+}
+
+
+/* =========================================
+   11. GRILLE DES LOISIRS
+========================================= */
+
+.hobbies-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+}
+
+
+/* =========================================
+   12. CARTES LOISIRS
+========================================= */
+
+.hobby-card {
+
+    position: relative;
+
+    min-height: 230px;
+
+    padding: 30px 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    border: 1px solid var(--border);
+
+    background: rgba(255,255,255,0.025);
+
+    overflow: hidden;
+
+    transition: 0.4s ease;
+
+}
+
+
+.hobby-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+
+    height: 130px;
+
+    right: -40px;
+
+    top: -40px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    opacity: 0.08;
+
+    filter: blur(40px);
+
+    transition: 0.4s ease;
+
+}
+
+
+.hobby-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: var(--green);
+
+    background: rgba(100,230,172,0.05);
+
+}
+
+
+.hobby-card:hover::before {
+
+    opacity: 0.25;
+
+    transform: scale(1.5);
+
+}
+
+
+/* =========================================
+   13. ICONES LOISIRS
+========================================= */
+
+.hobby-card > span {
+
+    font-size: 38px;
+
+    margin-bottom: 25px;
+
+    position: relative;
+
+    z-index: 1;
+
+    transition: 0.4s ease;
+
+}
+
+
+.hobby-card:hover > span {
+
+    transform: scale(1.2) rotate(-8deg);
+
+}
+
+
+/* =========================================
+   14. TEXTES LOISIRS
+========================================= */
+
+.hobby-card h3 {
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.hobby-card p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   15. VARIANTES DES LOISIRS
+========================================= */
+
+.hobby-one:hover {
+
+    border-color: var(--purple);
+
+}
+
+
+.hobby-two:hover {
+
+    border-color: var(--cyan);
+
+}
+
+
+.hobby-three:hover {
+
+    border-color: var(--orange);
+
+}
+
+
+.hobby-four:hover {
+
+    border-color: var(--green);
+
+}
+
+
+/* =========================================
+   C. CONTACT CENTER
+========================================= */
+
+
+/* =========================================
+   16. SECTION CONTACT
+========================================= */
+
+.contact-section {
+
+    padding-bottom: 130px;
+
+}
+
+
+/* =========================================
+   17. BOITE CONTACT
+========================================= */
+
+.contact-box {
+
+    position: relative;
+
+    text-align: center;
+
+    padding: 90px 30px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(150,116,255,0.2);
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            rgba(150,116,255,0.16),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #17182b,
+            #101827
+        );
+
+}
+
+
+/* =========================================
+   18. HALO CONTACT
+========================================= */
+
+.contact-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    border-radius: 50%;
+
+    top: -220px;
+
+    right: -100px;
+
+    background: var(--purple);
+
+    filter: blur(120px);
+
+    opacity: 0.2;
+
+    pointer-events: none;
+
+}
+
+
+.contact-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    border-radius: 50%;
+
+    bottom: -200px;
+
+    left: -100px;
+
+    background: var(--cyan);
+
+    filter: blur(120px);
+
+    opacity: 0.15;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   19. TITRE CONTACT
+========================================= */
+
+.contact-box h2 {
+
+    position: relative;
+
+    z-index: 1;
+
+    font-size: clamp(35px, 5vw, 65px);
+
+    line-height: 1.2;
+
+    margin: 25px 0;
+
+}
+
+
+.contact-box > p:not(.eyebrow) {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 600px;
+
+    margin: 0 auto 35px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   20. BOUTON CONTACT
+========================================= */
+
+.contact-box .btn-primary {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   21. COORDONNEES
+========================================= */
+
+.contact-details {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    margin-top: 55px;
+
+}
+
+
+.contact-details a {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    transition: 0.3s ease;
+
+}
+
+
+.contact-details a:hover {
+
+    color: var(--cyan);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================
+   D. FOOTER
+========================================= */
+
+
+/* =========================================
+   22. PIED DE PAGE
+========================================= */
+
+.footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 30px 9%;
+
+    border-top: 1px solid var(--border);
+
+    background: rgba(8,11,20,0.8);
+
+}
+
+
+/* =========================================
+   23. TEXTE FOOTER
+========================================= */
+
+.footer p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    text-align: center;
+
+}
+
+
+.footer > a:last-child {
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    transition: 0.3s;
+
+}
+
+
+.footer > a:last-child:hover {
+
+    transform: translateY(-4px);
+
+    color: white;
+
+}
+
+/* =========================================
+   CSS - PARTIE 6/6
+   RESPONSIVE + ANIMATIONS
+========================================= */
+
+
+/* =========================================
+   1. TABLETTES
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    :root {
+        --section-padding: 100px 6%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero-orb {
+        width: 230px;
+        height: 230px;
+    }
+
+    .orbit-one {
+        width: 320px;
+    }
+
+    .orbit-two {
+        width: 350px;
+    }
+
+    .academy-layout {
+        gap: 35px;
+    }
+
+    .office-dashboard {
+        grid-template-columns: 1fr 0.8fr;
+    }
+
+    .lab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================================
+   2. SMARTPHONES
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    :root {
+        --section-padding: 85px 6%;
+    }
+
+
+    /* NAVIGATION */
+
+    .navbar {
+        padding: 17px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+        z-index: 102;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: center;
+
+        gap: 25px;
+
+        padding: 35px 20px;
+
+        background: rgba(8,11,20,0.97);
+
+        border-bottom: 1px solid var(--border);
+
+        backdrop-filter: blur(20px);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+
+    /* ACCUEIL */
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 150px;
+        gap: 20px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 10vw, 65px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-footer {
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .hero-orb {
+        width: 200px;
+        height: 200px;
+    }
+
+    .orb-inner strong {
+        font-size: 28px;
+    }
+
+    .orbit-one {
+        width: 280px;
+        height: 120px;
+    }
+
+    .orbit-two {
+        width: 310px;
+        height: 150px;
+    }
+
+    .card-top {
+        right: 0;
+        top: 35px;
+    }
+
+    .float-card-bottom {
+        left: 0;
+        bottom: 40px;
+    }
+
+
+    /* UNIVERS */
+
+    .world-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .world-card,
+    .world-card:nth-child(4),
+    .world-card:nth-child(5) {
+        grid-column: span 1;
+        min-height: 300px;
+        padding: 22px;
+    }
+
+    .world-card:nth-child(5) {
+        grid-column: 1 / -1;
+    }
+
+    .world-icon {
+        font-size: 45px;
+        right: 20px;
+        top: 70px;
+    }
+
+
+    /* TITRES */
+
+    .section-heading h2 {
+        font-size: 42px;
+    }
+
+    .section-symbol {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+
+    /* ACADEMY */
+
+    .academy-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .academy-description {
+        position: relative;
+        top: auto;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* CORPORATE */
+
+    .office-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* PROJETS */
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+
+
+    /* LOISIRS */
+
+    .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* CONTACT */
+
+    .contact-box {
+        padding: 65px 20px;
+    }
+
+    .contact-box h2 {
+        font-size: 39px;
+    }
+
+    .contact-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 6%;
+    }
+
+}
+
+/* =========================================
+   3. PETITS ECRANS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    :root {
+        --section-padding: 75px 5%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .status {
+        font-size: 9px;
+        margin-bottom: 30px;
+    }
+
+    .hero-visual {
+        min-height: 320px;
+    }
+
+    .hero-orb {
+        width: 165px;
+        height: 165px;
+    }
+
+    .orb-inner strong {
+        font-size: 24px;
+    }
+
+    .orbit-one {
+        width: 230px;
+        height: 100px;
+    }
+
+    .orbit-two {
+        width: 260px;
+        height: 120px;
+    }
+
+    .floating-card {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .world-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .world-card,
+    .world-card:nth-child(4),
+    .world-card:nth-child(5) {
+        grid-column: 1;
+        min-height: 270px;
+    }
+
+    .section-heading h2 {
+        font-size: 35px;
+    }
+
+    .section-symbol {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .academy-description {
+        padding: 23px;
+    }
+
+    .academy-description h3 {
+        font-size: 29px;
+    }
+
+    .academy-stats {
+        gap: 20px;
+    }
+
+    .academy-stat strong {
+        font-size: 24px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .office-panel {
+        padding: 20px;
+    }
+
+    .office-widget {
+        padding: 22px;
+    }
+
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-card {
+        min-height: 190px;
+    }
+
+    .contact-box h2 {
+        font-size: 32px;
+    }
+
+    .contact-box > p:not(.eyebrow) {
+        font-size: 12px;
+    }
+
+    .footer {
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   4. ANIMATIONS D'APPARITION
+========================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes scaleIn {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Apparition initiale */
+
+.hero-content {
+    animation: fadeUp 1s ease both;
+}
+
+.hero-visual {
+    animation: scaleIn 1.2s ease both;
+}
+
+
+/* Animations des cartes */
+
+.world-card {
+    animation: fadeUp 0.8s ease both;
+}
+
+.project-card,
+.hobby-card {
+    animation: fadeUp 0.8s ease both;
+}
+
+
+/* Décalage des cartes */
+
+.world-card:nth-child(2),
+.project-card:nth-child(2),
+.hobby-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.world-card:nth-child(3),
+.project-card:nth-child(3),
+.hobby-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+
+/* =========================================
+   5. REDUCTION DES ANIMATIONS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
